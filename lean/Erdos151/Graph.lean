@@ -95,7 +95,7 @@ theorem hasFree_of_red {k : ℕ} (hTF : TF (Fintype.card V) k) (R : V → V → 
   obtain ⟨a, ha, b, hb, hab⟩ := hK K hKm
   exact hI a (hKI ha) b (hKI hb) hab
 
-/-- The numerical facts about a putative counterexample on 40 or 41 vertices that the proof uses. -/
+/-- The numerical facts about a putative counterexample on at least 40 vertices that the proof uses. -/
 structure Tight : Prop where
   deg : ∀ v, (nb G v).card ≤ 9
   pair : ∀ u v, u ≠ v → ¬ G.Adj u v → ∀ Fu Fv, Free G (insert u Fu) → Free G (insert v Fv) →

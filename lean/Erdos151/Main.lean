@@ -68,7 +68,7 @@ theorem TF_one : TF 1 1 := by
   exact h.ne (Fintype.card_le_one_iff.1 hV.le a b)
 
 /-- Published values and bounds: `R(3,k) = 3, 6, 9, 14, 18, 23, 28, 36` for `k = 2, …, 9`,
-`40 ≤ R(3,10) ≤ 41` and `R(3,11) ≥ 47`. `TF n k` says `R(3,k) ≤ n`. -/
+`R(3,10) ≥ 40` and `R(3,11) ≥ 47`. No upper bound on `R(3,10)` is needed. `TF n k` says `R(3,k) ≤ n`. -/
 structure RamseyFacts : Prop where
   u2 : TF 3 2
   u3 : TF 6 3
@@ -78,7 +78,6 @@ structure RamseyFacts : Prop where
   u7 : TF 23 7
   u8 : TF 28 8
   u9 : TF 36 9
-  u10 : TF 41 10
   l2 : ¬ TF 2 2
   l3 : ¬ TF 5 3
   l4 : ¬ TF 8 4
@@ -125,7 +124,7 @@ theorem step_small {n j r : ℕ} (hV : Fintype.card V = n) (ih : ∀ m < n, Hold
     exact hno this
   exact hno (case_all (by rw [hV]; exact hTF) (fun a b h => (hcod a b h).trans (by norm_num)) (Or.inr hcod))
 
-/-- The new step: orders 40 and 41. -/
+/-- The step for `R(3,10)`; it works for every `n ≥ 40`. -/
 theorem step_ten {n : ℕ} (hn : 40 ≤ n) (hV : Fintype.card V = n) (ih : ∀ m < n, Holds m)
     (hTF : TF n 10) (h8 : TF 28 8) : HasFree G 10 := by
   by_contra hno

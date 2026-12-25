@@ -6,9 +6,9 @@ A *clique* below is an inclusion-maximal clique with at least 2 vertices. τ(G) 
 
 **Theorem.** This holds for every graph on n ≤ 46 vertices.
 
-**Inputs.** The published values R(3,k) = 3, 6, 9, 14, 18, 23, 28, 36 for k = 2, …, 9, the bounds 40 ≤ R(3,10) ≤ 41 (Exoo; Angeltveit) and R(3,11) ≥ 47 (Exoo). The Lean proof takes exactly these as hypotheses and also reproves the case n ≤ 39.
+**Inputs.** The published values R(3,k) = 3, 6, 9, 14, 18, 23, 28, 36 for k = 2, …, 9, and the lower bounds R(3,10) ≥ 40 and R(3,11) ≥ 47 (Exoo). The Lean proof takes exactly these as hypotheses. The bound R(3,10) ≤ 41 (Angeltveit) is used below only to shorten the exposition; the Lean proof runs the same argument for every n ≥ 40 and does not need it. The case n ≤ 39 is quoted here and proved in Lean (`step_small`), with the same colouring lemma.
 
-**Credit.** The case n ≤ 39 is due to D. Veljjanoski (github.com/veljjanoski/erdos151), using a reduction posted by AlyciaBHZ (the-omega-institute/trureturing#9934). Section 1 follows those sources. Overlap arguments with several deleted vertices also appear in work on the K4-free case (e.g. SanskarX10/erdos151-k4free-lean), which goes to larger n than this note but only for K4-free graphs.
+**Credit.** The case n ≤ 39 is due to D. Veljjanoski (github.com/veljjanoski/erdos151), using a reduction posted by AlyciaBHZ (the-omega-institute/trureturing#9934). Section 1 follows those sources. Overlap arguments with several deleted vertices also appear in work on the K4-free case (e.g. SanskarX10/erdos151-k4free-lean), which goes to larger n than this note but only for K4-free graphs. For all graphs, twinkevangelism/erdos-research (`problem151/order50/PROOF.md`, 12 December 2026) gives a written proof for n ≤ 52 by a different method, building on that K4-free theorem; its authors list expert review as pending. So 46 is not the largest order claimed.
 
 ## 1. Setup
 
@@ -38,7 +38,7 @@ So t(u) + t(v) ≥ n − 29 ≥ 11 for nonadjacent u, v, and the vertices with t
 
 We build the subgraph in (F3), which contradicts β(G) ≤ 9. We colour edges red/blue; the red edges form the subgraph. We need: no red triangle, and a red edge in every clique.
 
-**Lemma 2 (Seymour).** If a finite hypergraph with edge sets of size ≥ 2 is not 2-colourable but every proper subfamily is, then it has at least as many hyperedges as vertices.
+**Lemma 2 (Seymour).** Take a finite hypergraph with hyperedges of size ≥ 2 in which every vertex lies in some hyperedge. If it is not 2-colourable but every proper subfamily is, then it has at least as many hyperedges as vertices.
 
 *Proof.* Otherwise there is a nonzero real x on the vertices with Σ_{e∈T} x_e = 0 for every hyperedge T. Colour the support of x by sign: every hyperedge meeting the support gets both colours. The hyperedges missing the support form a proper subfamily, so the other vertices can be coloured to handle them. ∎
 
@@ -56,6 +56,8 @@ Variables in no triangle are red. *Any* 2-colouring works, and more: for the pai
 - A clique inside N[x] contains x and is x + C, where C is a clique of P_x or a single isolated vertex. C ⊄ F, so it has a red edge at x.
 - Any other clique of size ≥ 3 contains a triangle with a vertex outside N[x]; that triangle is a constraint triangle or comes from a pair, so it has a red edge.
 - A triangle xww' is not red: if neither w nor w' is in F, then neither is in A and ww' is blue. A triangle with a fixed blue edge is not red.
+
+**Difference from the Lean proof.** Lean takes A to be the set of w ∈ N(x) having a neighbour v ∉ N[x] with vw of codegree at least 3. This is a subset of the A used here, and it treats the case A = ∅ below uniformly. Both choices work.
 
 **Codegrees in Case II.** Let deg(e) be the number of constraints containing e. Then:
 
@@ -80,9 +82,9 @@ Pairs only use variables vb with b ∉ A, which have deg' ≤ 2. If such a varia
 
 It remains to exclude (b), in Case I or in Case II with n = 40 and all t ≥ 5.
 
-**No variable inside N(x) is in E'.** Let ab ∈ E' with a ∈ A, b ∈ N(x). Then ab has codegree 4 (x and three more), so t(a) = t(b) = 5, d(a) = d(b) = 9, and the 4 neighbours of b in P_a form a maximum free set omitting b: some D-set of a contains b. Let z be joined to b by a variable of E' and suppose z is not adjacent to a. Then t(z) ≥ 6, bz has codegree 3, and by (4) some D-set of z contains b. If t(z) = 6 the union has at most 5 + 6 − 1 = 10 vertices, contradicting (2). So all T'-neighbours of b are a or common neighbours of a and b other than x, of which there are three: c, d, e. Symmetrically for a. The triangles of T' at b form a cubic graph on {a, c, d, e}, so a K4; the same holds at a. So c, d, e are pairwise adjacent, all edges on {a,b,c,d,e} are in E', and T' contains all ten triangles. Every edge then has its three constraints, so T' is the set of triangles of a K5. That is 2-colourable (two 5-cycles), a contradiction.
+**No variable inside N(x) is in E'.** Let ab ∈ E' with a ∈ A, b ∈ N(x). Then ab has codegree 4 (x and three more), so t(a) = t(b) = 5, d(a) = d(b) = 9, and the 4 neighbours of b in P_a form a maximum free set omitting b: some D-set of a contains b. Let z be joined to b by a variable of E' and suppose z is not adjacent to a. Then t(z) ≥ 6, bz has codegree 3, and by (4) some D-set of z contains b. By (4), t(z) = 6, so the union has at most 5 + 6 − 1 = 10 vertices, contradicting (2). So all T'-neighbours of b are a or common neighbours of a and b other than x, of which there are three: c, d, e. Symmetrically for a. The triangles of T' at b form a cubic graph on {a, c, d, e}, so a K4; the same holds at a. So c, d, e are pairwise adjacent, all edges on {a,b,c,d,e} are in E', and T' contains all ten triangles (cde too: its edges are variables in E', so it is a constraint on them and lies in T'). Every edge then has its three constraints, so T' is the set of triangles of a K5. That is 2-colourable (two 5-cycles), a contradiction.
 
-**The graph W.** Call an edge *hot* if it is in E'. Every triangle of G containing a hot edge is now in T', so:
+**Hot edges.** Call an edge *hot* if it is in E'. Every triangle of G containing a hot edge is now in T', so:
 
 - (5) a hot edge uw has exactly 3 common neighbours z, and then uz and wz are hot.
 
@@ -99,7 +101,7 @@ Suppose no neighbourhood in Q is a clique.
 
 1. *Every N_Q(q) contains an edge.* Otherwise the 6 edges leaving N_Q(q) away from q end in distinct vertices by (ii), so Q has at least 10 vertices.
 2. *N_Q(q) = {a, b, c} contains exactly one edge.* Suppose a ~ b ~ c and a ≁ c. Let a', c' be the third neighbours of a and c. By (ii) a' ≠ c', and by (i) the only possible neighbours of a' are a and c', too few.
-3. So N_Q(q) = {a, b, c} with a ~ b only. Let a', b' be the third neighbours of a, b, and c₁, c₂ the other neighbours of c. Then a' ≠ b' by step 2, c₁ ~ c₂ by step 1, and c ≁ a' by (ii). By (i) the other two neighbours of a' lie in {b', c₁, c₂}, and by step 1 they are adjacent. If they are c₁ and c₂, then N_Q(c₁) = {c, c₂, a'} has two edges. If they are b' and cᵢ, then cᵢ has four neighbours. Both are impossible.
+3. So N_Q(q) = {a, b, c} with a ~ b only. Let a', b' be the third neighbours of a, b, and c₁, c₂ the other neighbours of c. Then a' ≠ b' by step 2, c₁ ~ c₂ by step 1, and c ≁ a' and c ≁ b' by (ii), so b' is not c₁ or c₂. By (i) the other two neighbours of a' lie in {b', c₁, c₂}, and by step 1 they are adjacent. If they are c₁ and c₂, then N_Q(c₁) = {c, c₂, a'} has two edges. If they are b' and cᵢ, then cᵢ has four neighbours. Both are impossible.
 
 So some N_Q(q) is a clique and Q ⊇ K4 on q and its neighbours.
 
