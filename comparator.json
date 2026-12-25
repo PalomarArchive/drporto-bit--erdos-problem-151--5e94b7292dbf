@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos151.erdos_151_le_46"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

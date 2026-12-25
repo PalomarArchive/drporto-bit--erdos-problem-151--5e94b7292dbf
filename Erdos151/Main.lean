@@ -1,9 +1,13 @@
-import Erdos151.CaseLow
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
+module
+
+public import Erdos151.CaseLow
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-! # Erdős problem 151 for all graphs on at most 46 vertices, from published Ramsey numbers -/
+
+@[expose] public section
 
 namespace Erdos151
 open Finset
@@ -238,4 +242,3 @@ theorem erdos_151_le_46 (R : RamseyFacts) (V : Type) [Fintype V] (G : SimpleGrap
   omega
 
 end Erdos151
-

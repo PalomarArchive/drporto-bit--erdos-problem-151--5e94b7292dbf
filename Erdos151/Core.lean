@@ -1,8 +1,12 @@
-import Erdos151.Coloring
-import Erdos151.Graph
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Erdos151.Coloring
+public import Erdos151.Graph
+public import Mathlib.Data.Fintype.EquivFin
 
 /-! # The colouring argument for a tight graph -/
+
+@[expose] public section
 
 namespace Erdos151
 open Finset

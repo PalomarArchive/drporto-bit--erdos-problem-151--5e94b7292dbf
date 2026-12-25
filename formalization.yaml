@@ -1,0 +1,110 @@
+version: v0.4
+project:
+  name: "Erdős problem 151 (clique transversals) for graphs on at most 46 vertices"
+  description: >-
+    For a finite graph G, let τ(G) be the least number of vertices meeting every
+    inclusion-maximal clique of G with at least two vertices, and let H(n) be the
+    largest k such that every triangle-free graph on n vertices has an independent
+    set of size k. Erdős and Gallai asked whether τ(G) ≤ n − H(n) for every graph G
+    on n vertices (Erdős problem 151; Problem 1 in Erdős–Gallai–Tuza, 1992). The
+    problem is open. This project proves the inequality for every graph on n ≤ 46
+    vertices, conditionally on published values and bounds for the Ramsey numbers
+    R(3,k): the values for k = 2, …, 9, and the lower bounds R(3,10) ≥ 40 and
+    R(3,11) ≥ 47. These Ramsey facts are an explicit hypothesis of the theorem
+    (the structure RamseyFacts) and are not proved here. This is a partial result
+    and not the largest range claimed: a written proof for n ≤ 52 by other authors,
+    using a different method, was public before this work.
+  authors:
+    - Dennis Porto
+  responsible_maintainers:
+    - Dennis Porto
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C69, 05C55, 05C15]
+sources:
+  - title: "Covering the cliques of a graph with vertices"
+    type: paper
+    authors: ["Paul Erdős", "Tibor Gallai", "Zsolt Tuza"]
+    id: "doi:10.1016/0012-365X(92)90681-5"
+    relationship: background
+    note: "Poses the question as Problem 1. Source of the statement; it does not contain the result."
+  - title: "Erdős Problem 151"
+    type: other
+    id: "https://www.erdosproblems.com/151"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: editor
+    relationship: background
+    note: "Catalogue entry used for the statement. The problem is listed as open."
+  - title: "A reduction by deleting edges of large maximal cliques (problem151/order50/PROOF.md)"
+    type: other
+    id: "https://github.com/twinkevangelism/erdos-research/blob/main/problem151/order50/PROOF.md"
+    relationship: independently-proves
+    note: >-
+      Written proof, dated 12 December 2026, of the inequality for all graphs with
+      n ≤ 52, which includes the range proved here. It uses edge deletion and an external
+      K4-free theorem, and its author lists expert review as pending. The present proof
+      does not use it and follows a different argument.
+  - title: "Erdős #151 for all graphs on at most 39 vertices (PROOF.md)"
+    type: other
+    authors: ["Daniel Veljjanoski"]
+    id: "https://github.com/veljjanoski/erdos151/blob/main/PROOF.md"
+    relationship: adapts
+    note: >-
+      The minimal-counterexample setup and the case n ≤ 39 come from here. That note credits
+      its reduction to GitHub user AlyciaBHZ (the-omega-institute/trureturing issue 9934).
+      The present work adds the deletion of two nonadjacent vertices and the colouring argument
+      for the step at R(3,10), and formalises the whole range.
+  - title: "Small Ramsey Numbers"
+    type: paper
+    authors: ["Stanisław Radziszowski"]
+    id: "doi:10.37236/21"
+    relationship: background
+    note: "Survey containing every Ramsey value and bound assumed in RamseyFacts."
+  - title: "On the two-colouring of hypergraphs"
+    type: paper
+    authors: ["Paul D. Seymour"]
+    relationship: background
+    note: "The inequality for critical hypergraphs behind `card_le_of_minimal`, which is proved here in a variant for weak colourings."
+related_formalizations:
+  - id: "https://github.com/SanskarX10/erdos151-k4free-lean"
+    relationship: independent
+    note: "Lean proof for K4-free graphs, over a larger range of n. The present theorem covers all graphs but stops at n = 46. No code is shared."
+status:
+  scope: >-
+    The inequality τ(G) ≤ n − H(n) for all finite simple graphs G on n ≤ 46 vertices,
+    conditional on the hypothesis RamseyFacts. Nothing is proved for n ≥ 47.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The source question concerns all n; the theorem covers n ≤ 46 only and assumes the
+    Ramsey facts listed in RamseyFacts. Graphs live on finite types in the lowest universe,
+    which covers every finite graph up to isomorphism.
+
+alignment:
+  namespace: Erdos151
+  statements:
+    - source: "Erdős problem 151, restricted to n ≤ 46 and conditional on RamseyFacts"
+      lean: "Erdos151.erdos_151_le_46"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Claude (Anthropic) working as an agent with a shell and Lean 4.36.0"
+      note: "Found the argument, wrote the prose proof and wrote all Lean code. A second Claude agent reviewed the result."
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (Anthropic), a separate agent run"
+  notes: >-
+    The reviewing agent rebuilt the project, compared the definitions with the source
+    statement, checked the assumed Ramsey values against the literature, and tested the
+    inequality numerically on small and random graphs. No human mathematician has
+    reviewed the statement or the proof.
+limitations:
+  - "The theorem is conditional on RamseyFacts, which is not proved here."
+  - "Only n ≤ 46 is covered. Erdős problem 151 remains open."

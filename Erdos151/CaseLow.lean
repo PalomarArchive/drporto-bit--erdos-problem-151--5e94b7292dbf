@@ -1,6 +1,10 @@
-import Erdos151.Core
+module
+
+public import Erdos151.Core
 
 /-! # Case II: some vertex `x` has a small set `N(x) \ F` -/
+
+@[expose] public section
 
 namespace Erdos151
 open Finset

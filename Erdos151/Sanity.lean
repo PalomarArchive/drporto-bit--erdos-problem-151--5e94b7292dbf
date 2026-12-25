@@ -1,6 +1,10 @@
-import Erdos151.Main
+module
+
+public import Erdos151.Main
 
 /-! Checks that the definitions mean what they should. -/
+
+@[expose] public section
 
 namespace Erdos151
 open Finset
@@ -37,5 +41,3 @@ theorem le_H_iff (n k : ℕ) : k ≤ H n ↔ TF n k :=
   ⟨fun h => (TF_H n).mono_right h, fun h => le_csSup ⟨n, fun _ h => h.le⟩ h⟩
 
 end Erdos151
-
-#print axioms Erdos151.erdos_151_le_46

@@ -1,10 +1,14 @@
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
 
 /-! # A cubic graph on at most 9 vertices, of diameter at most 2, in which common neighbours of
 nonadjacent vertices are adjacent, has a vertex whose neighbourhood is a clique. -/
+
+@[expose] public section
 
 namespace Erdos151
 open Finset

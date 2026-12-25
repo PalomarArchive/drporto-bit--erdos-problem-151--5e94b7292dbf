@@ -1,6 +1,6 @@
 # Erdős problem 151 for all graphs on at most 46 vertices
 
-**Status: checked in Lean 4 (see `lean/`), assuming only published Ramsey numbers. Written with an AI system (Claude). Not yet read by a human referee.**
+**Status: checked in Lean 4 (see `Erdos151/`), assuming only published Ramsey numbers. Written with an AI system (Claude). Not yet read by a human referee.**
 
 A *clique* below is an inclusion-maximal clique with at least 2 vertices. τ(G) is the least number of vertices meeting every clique of G. H(n) = max{k : R(3,k) ≤ n}. Erdős and Gallai asked whether τ(G) ≤ n − H(n) for every graph G on n vertices.
 

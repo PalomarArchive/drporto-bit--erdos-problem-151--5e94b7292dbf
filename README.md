@@ -6,25 +6,30 @@ This repository proves it for every graph with **n ≤ 46**, checked in Lean 4. 
 
 ## What is and is not verified
 
-- `lean/Erdos151/Main.lean`, theorem `erdos_151_le_46`, has no `sorry` and uses only the axioms `propext`, `Classical.choice`, `Quot.sound`. It was also accepted by `leanchecker` and by the external checker `nanoda`.
-- It **assumes** published bounds on the Ramsey numbers R(3,k) for k ≤ 11, listed in the structure `RamseyFacts`. They are not proved here. No upper bound on R(3,10) is needed.
-- `lean/Erdos151/Sanity.lean` proves that the definitions of maximal clique, τ and H mean what they should.
-- The mathematics and the code were written with an AI system (Claude). A separate AI reviewer rebuilt and tested the proof and found no error in it. No human referee has read it yet.
+- [`Challenge.lean`](Challenge.lean) is the statement to read. It contains the definitions and the theorem `erdos_151_le_46`, and nothing else.
+- The proof has no `sorry` and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. It is accepted by Lean's kernel and by the external checker `nanoda`.
+- The theorem is **conditional** on published facts about the Ramsey numbers R(3,k), listed in the structure `RamseyFacts`: the values for k = 2, …, 9, and R(3,10) ≥ 40, R(3,11) ≥ 47. They are not proved here. No upper bound on R(3,10) is needed.
+- `Erdos151/Sanity.lean` proves that the definitions of maximal clique, τ and H mean what they should.
+
+## How it was made
+
+The argument, the prose and the Lean code were written by an AI system (Claude), working as an agent at the direction of Dennis Porto, who is responsible for this repository. A separate AI agent rebuilt and tested the proof and found no error in it. **No human mathematician has reviewed it.**
 
 ## Files
 
 | path | contents |
 |---|---|
+| `Challenge.lean`, `Solution.lean` | the statement, and the module that proves it |
 | `PROOF.md` | the proof in words |
-| `lean/` | the Lean proof (Lean 4.36.0, Mathlib v4.36.0) |
+| `Erdos151/Coloring.lean` | weak 2-colourings of hypergraphs with small degrees |
+| `Erdos151/Cubic.lean` | the local structure argument |
+| `Erdos151/Graph.lean` | free sets, vertex deletion, 3-regular triangle families |
+| `Erdos151/Core.lean`, `Erdos151/CaseLow.lean` | the colouring argument in both cases |
+| `Erdos151/Main.lean` | induction on n and the final theorem |
 | `search/` | an older computer search for one step, no longer needed |
 
-To check the proof: `cd lean && lake exe cache get && lake build`.
+To check it: `lake exe cache get && lake build`. Lean 4.36.0, Mathlib v4.36.0.
 
-| Lean file | step |
-|---|---|
-| `Coloring.lean` | weak 2-colourings of hypergraphs with small degrees |
-| `Cubic.lean` | the local structure argument |
-| `Graph.lean` | free sets, vertex deletion, 3-regular triangle families |
-| `Core.lean`, `CaseLow.lean` | the colouring argument in both cases |
-| `Main.lean` | induction on n and the final theorem |
+## Licence
+
+Apache 2.0, see [LICENSE](LICENSE).
