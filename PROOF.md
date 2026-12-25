@@ -1,12 +1,12 @@
 # Erdős problem 151 for all graphs on at most 46 vertices
 
-**Status: draft, 24 December 2026. Written with an AI system (Claude). Not checked by a human referee and not formalised in Lean.**
+**Status: checked in Lean 4 (see `lean/`), assuming only published Ramsey numbers. Written with an AI system (Claude). Not yet read by a human referee.**
 
 A *clique* below is an inclusion-maximal clique with at least 2 vertices. τ(G) is the least number of vertices meeting every clique of G. H(n) = max{k : R(3,k) ≤ n}. Erdős and Gallai asked whether τ(G) ≤ n − H(n) for every graph G on n vertices.
 
 **Theorem.** This holds for every graph on n ≤ 46 vertices.
 
-**Inputs.** R(3,8) = 28, R(3,9) = 36, 40 ≤ R(3,10) ≤ 41 (Exoo; Angeltveit), R(3,11) ≥ 47 (Exoo), and the case n ≤ 39.
+**Inputs.** The published values R(3,k) = 3, 6, 9, 14, 18, 23, 28, 36 for k = 2, …, 9, the bounds 40 ≤ R(3,10) ≤ 41 (Exoo; Angeltveit) and R(3,11) ≥ 47 (Exoo). The Lean proof takes exactly these as hypotheses and also reproves the case n ≤ 39.
 
 **Credit.** The case n ≤ 39 is due to D. Veljjanoski (github.com/veljjanoski/erdos151), using a reduction posted by AlyciaBHZ (the-omega-institute/trureturing#9934). Section 1 follows those sources. Overlap arguments with several deleted vertices also appear in work on the K4-free case (e.g. SanskarX10/erdos151-k4free-lean), which goes to larger n than this note but only for K4-free graphs.
 
@@ -82,30 +82,30 @@ It remains to exclude (b), in Case I or in Case II with n = 40 and all t ≥ 5.
 
 **No variable inside N(x) is in E'.** Let ab ∈ E' with a ∈ A, b ∈ N(x). Then ab has codegree 4 (x and three more), so t(a) = t(b) = 5, d(a) = d(b) = 9, and the 4 neighbours of b in P_a form a maximum free set omitting b: some D-set of a contains b. Let z be joined to b by a variable of E' and suppose z is not adjacent to a. Then t(z) ≥ 6, bz has codegree 3, and by (4) some D-set of z contains b. If t(z) = 6 the union has at most 5 + 6 − 1 = 10 vertices, contradicting (2). So all T'-neighbours of b are a or common neighbours of a and b other than x, of which there are three: c, d, e. Symmetrically for a. The triangles of T' at b form a cubic graph on {a, c, d, e}, so a K4; the same holds at a. So c, d, e are pairwise adjacent, all edges on {a,b,c,d,e} are in E', and T' contains all ten triangles. Every edge then has its three constraints, so T' is the set of triangles of a K5. That is 2-colourable (two 5-cycles), a contradiction.
 
-**The graph W.** Let W be the graph with edge set E'. Every triangle of G containing an edge of E' is now in T'. So for a vertex u of W, the W-neighbours of u induce a connected component (or union of components) Q_u of P_u that is cubic. Two vertices with a common W-neighbour that are adjacent in G are adjacent in W.
+**The graph W.** Call an edge *hot* if it is in E'. Every triangle of G containing a hot edge is now in T', so:
 
-- If t(u) = 6 then β(P_u) = 3 by (4). A cubic graph has β ≥ 3 and β adds over components, so Q_u = P_u is connected.
-- If t(u) = 5 then |Q_u| ≤ 9 and β(Q_u) ≤ 4, so Q_u is again connected.
+- (5) a hot edge uw has exactly 3 common neighbours z, and then uz and wz are hot.
 
-So Q_u is a connected cubic graph on 4, 6 or 8 vertices. There are eight. `links.py` lists β and the intersection of all maximum free sets:
+Let Q(w) be the set of hot neighbours of w. By (5), G[Q(w)] is cubic.
 
-| graph | β | intersection |
-|---|---|---|
-| K4, prism, K3,3, Möbius ladder V8 | 3 | ∅ |
-| three others on 8 vertices | 4, 4, 5 | ∅ |
-| E8 (see `links.py`, graph 8/2) | 4 | two vertices |
+**Key observation.** *If u, z are nonadjacent, a and b are common neighbours of u and z, and ua and zb are hot, then a = b or a and b are adjacent.* Otherwise take F_u = N(u) ∩ N(a) and F_z = N(z) ∩ N(b). Each has 3 elements and {u} ∪ F_u, {z} ∪ F_z are free, so N(u) \ F_u and N(z) \ F_z have at most 6 elements each. Both contain a and b, so their union has at most 10 elements, contradicting (2) (whose proof works for any such sets).
 
-**Vertices with t(a) = 5.** Suppose w ∈ Q_a has a W-neighbour z not adjacent to a. Then t(z) = 6 and some D-set of z contains w, so by (2) no D-set of a contains w: w is in every maximum free set of P_a, hence of Q_a. So Q_a = E8. If there are no such w and z, then W = {a} ∪ Q_a. A connected cubic graph other than K4 is 3-colourable (Brooks), so W is 4-colourable or K5. Either way its edges split into two triangle-free graphs, a contradiction.
+**Some G[Q(w)] is a K4.** Vertices with t ≤ 5 are pairwise adjacent. If all hot vertices have t ≤ 5, then Q(w) is a clique, and being cubic it is a K4. Otherwise pick a hot vertex w with t(w) ≥ 6, so β(P_w) ≤ 3. In the cubic graph Q = G[Q(w)], which has at most 9 vertices:
 
-**Finite check.** So W is a connected graph with at most 40 vertices in which
+- (i) *Q has diameter at most 2.* If y is not adjacent to q or to any neighbour of q, then N_Q(q) ∪ {y} is a free set of P_w with 4 elements.
+- (ii) *Common neighbours in Q of nonadjacent vertices are adjacent*, by the key observation.
 
-- every Q_u is K4, prism, K3,3 or V8 (t = 6) or E8 (t = 5);
-- vertices of type E8 are pairwise adjacent whenever they have a common W-neighbour;
-- by (2) with n = 40, for u, z nonadjacent with a common W-neighbour, |D_u ∩ D_z| ≤ 1 if both have t = 6, and D_u ∩ D_z = ∅ if one has t = 5, for all choices of D-sets.
+Suppose no neighbourhood in Q is a clique.
 
-(In Case I with n = 41 the bound in (2) is stronger, so the same list covers it.) `closure.py` and the independently written `closure2.py` search all ways to complete such a graph vertex by vertex. **The only one is K5**, which is 2-colourable, a contradiction. The search never goes beyond 15 vertices.
+1. *Every N_Q(q) contains an edge.* Otherwise the 6 edges leaving N_Q(q) away from q end in distinct vertices by (ii), so Q has at least 10 vertices.
+2. *N_Q(q) = {a, b, c} contains exactly one edge.* Suppose a ~ b ~ c and a ≁ c. Let a', c' be the third neighbours of a and c. By (ii) a' ≠ c', and by (i) the only possible neighbours of a' are a and c', too few.
+3. So N_Q(q) = {a, b, c} with a ~ b only. Let a', b' be the third neighbours of a, b, and c₁, c₂ the other neighbours of c. Then a' ≠ b' by step 2, c₁ ~ c₂ by step 1, and c ≁ a' by (ii). By (i) the other two neighbours of a' lie in {b', c₁, c₂}, and by step 1 they are adjacent. If they are c₁ and c₂, then N_Q(c₁) = {c, c₂, a'} has two edges. If they are b' and cᵢ, then cᵢ has four neighbours. Both are impossible.
 
-So G is not a counterexample, and the theorem holds for n ≤ 46. ∎
+So some N_Q(q) is a clique and Q ⊇ K4 on q and its neighbours.
+
+**Conclusion.** With w this gives a K5 all of whose ten triangles are in T'. By 3-regularity no other triangle of T' uses its edges. By minimality the rest of T' is colourable, and K5 is too (two 5-cycles), so T' is colourable, a contradiction. So G is not a counterexample, and the theorem holds for n ≤ 46. ∎
+
+An earlier version of this step used a computer search over local configurations. It is no longer needed; the code is kept in `search/` as an independent check.
 
 ## 4. Where it stops
 
